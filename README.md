@@ -19,6 +19,7 @@
 ```powershell
 $env:CARGO_PROFILE_FAST_OPT_LEVEL = '1'
 $env:CARGO_PROFILE_FAST_DEBUG = '0'
+./scripts/prepare.ps1
 python -m tools.cargo_run -- build --bin vera20k --profile fast
 ```
 
@@ -30,6 +31,12 @@ GameDir=D:\Games\Mental Omega
 ```
 
 请自行准备《红色警戒 2》《尤里的复仇》与《心灵终结》数据。仓库不提供这些游戏的安装文件、战役包或音乐。
+
+## 构建资源
+
+首次构建前，准备脚本从 [原项目的固定版本](https://github.com/YuriPlanet/vera20k/tree/c8d41391a83e91e8960efb060bab48d730949993) 读取字体、地形、示例地图和界面资源，并按 [清单](scripts/assets.json) 核对 SHA-256。桌面标识由脚本在本地绘制。已下载该版本源码时，可以用 `./scripts/prepare.ps1 -UpstreamPath D:\src\upstream` 离线准备资源。
+
+此仓库面向 Windows 桌面版。未收录上游大型回归测试数据、存档样本和发布流水线。更新器的本地 TLS 测试默认跳过，单独运行时须通过 `SF_TEST_CERT_FILE` 和 `SF_TEST_KEY_FILE` 指定测试证书和密钥文件。
 
 ## 源码与许可
 
